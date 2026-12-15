@@ -9,9 +9,9 @@ export const RevenueStreams: React.FC = () => {
     {
       icon: <Building2 className="h-8 w-8 text-brand-gold" strokeWidth={1.5} />,
       title: "ESD — Enterprise & Supplier Development",
-      description: "Every R1 you invest with Carter Energy Solutions generates R1.35–R1.50 in B-BBEE scorecard recognition. No other solar installer in SA can offer Level 1 status and vertical bifacial technology simultaneously.",
+      description: "135% Preferential Procurement Recognition (Level 1, 100% Black-Owned EME), plus 100% Supplier Development (SD) & Enterprise Development (ED) recognition on direct grants (70% on interest-free loans) per the DTIC ESD Benefit Factor Matrix, alongside AgriBEE and Mining Charter bonuses.",
       target: "ESD Managers, Sustainability Directors",
-      cta: "Request ESD Proposal"
+      cta: "Explore Dual-Track ESD"
     },
     {
       icon: <Users className="h-8 w-8 text-brand-gold" strokeWidth={1.5} />,
@@ -30,14 +30,14 @@ export const RevenueStreams: React.FC = () => {
     {
       icon: <FileText className="h-8 w-8 text-brand-gold" strokeWidth={1.5} />,
       title: "Private Tenders",
-      description: "Respond to your RFP/RFQ within 5 business days. Full compliance pack included: CIPC, SARS, B-BBEE certificate, technical certifications. SANS 10142-1 compliant. COC issued on every installation.",
+      description: "Respond to your RFP/RFQ within 5 business days. Full compliance pack included: CIPC, SARS, B-BBEE certificate, CETA & SANS 10160-3 engineering docs. Executed under DoEL-Registered Electrical Contractor (IE/MIE) supervision with SANS 10142-1 / 10142-1-2 CoC & NRS 097-2-1 compliance.",
       target: "Corporate Procurement, Developers",
       cta: "Add Us to Vendor Database"
     },
     {
       icon: <Factory className="h-8 w-8 text-brand-gold" strokeWidth={1.5} />,
       title: "Direct Commercial Installations",
-      description: "Zero productive land consumed. Fence-line and perimeter installation. Professional installation with Certificate of Compliance. CETA-certified team. Competitive pricing for SMEs and Farms.",
+      description: "Zero productive land consumed. Independent driven structural perimeter posts and lightweight roof arrays. Executed under DoEL-Registered Electrical Contractor (IE/MIE) supervision with full CoC. CETA-certified team.",
       target: "Business Owners, Farm Managers",
       cta: "Get in Touch"
     },
@@ -95,8 +95,17 @@ export const RevenueStreams: React.FC = () => {
                 {stream.description}
               </p>
               <a 
-                href="#get-quote"
-                onClick={scrollToContact}
+                href={index === 0 ? '#corporate-partnerships' : '#get-quote'}
+                onClick={(e) => {
+                  e.preventDefault();
+                  const targetId = index === 0 ? 'corporate-partnerships' : 'get-quote';
+                  const element = document.getElementById(targetId);
+                  if (element) {
+                    const headerOffset = 80;
+                    const offsetPosition = element.getBoundingClientRect().top + window.pageYOffset - headerOffset;
+                    window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+                  }
+                }}
                 className="mt-auto inline-flex items-center gap-2 text-sm font-bold text-brand-black dark:text-white border-b border-brand-gold pb-1 hover:text-brand-gold dark:hover:text-brand-gold transition-colors"
               >
                 {stream.cta}

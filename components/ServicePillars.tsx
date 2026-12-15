@@ -33,24 +33,24 @@ const PRODUCTS: ProductPillar[] = [
     description:
       'Turn boundary fences and agricultural paddocks into high-yield vertical power plants. Vert-X Walls preserve 100% of grazing and arable land while creating wind-sheltered microclimates that reduce soil moisture evaporation.',
     engineeringOverview:
-      'Engineered with double-glass framed N-Type bifacial modules (550W–570W+) mounted in landscape orientation between 2.4m treated gum poles or hot-dip galvanized I-beams.',
+      'Engineered with non-combustible double-glass N-Type bifacial modules (550W–570W+) mounted in landscape orientation on independent driven 2.4m hot-dip galvanized I-beams or treated structural posts—never hung on weak existing farm wire fences.',
     installationPrinciple:
-      'Rapid pile-driven or augered perimeter post foundation. Bottom module edge is elevated 600mm to 1.2m+ above grade, allowing small livestock and grass maintenance equipment to pass safely without shading the lower cell strings.',
+      'Rapid pile-driven or augered independent post foundation engineered to SANS 10160-3 (180 km/h). Bottom module edge is elevated 600–1,200+ mm above a specified gravel/firebreak corridor with anti-tamper shear bolts, armoured galvanized DC conduit, and Nemtek electric-fence top-bracket readiness.',
     performanceNote:
-      'High-albedo ground preparation (such as exposed light sand or crushed aggregate within 1m of the fence line) reflects diffuse irradiance onto the rear N-Type cells, boosting current output by up to 20–30%.',
+      'High-albedo ground preparation (exposed light sand or gravel firebreak corridor within 1m of the array) delivers +20% to +30% bifacial albedo gain over monofacial vertical mounts, while East–West peaks align directly with Eskom AM & PM Peak tariffs.',
     applications: [
       'Commercial Grazing & Arable Farmland',
       'Solar Borehole & Irrigation VFD Pump Systems (0.5 HP – 1.5 HP+)',
-      'Industrial Estate & Logistics Perimeter Security Walls',
-      'Agri-Processing Cold Storage & Packhouses',
+      'Anti-Theft Industrial Estate & Logistics Security Perimeters',
+      'Agri-Processing Cold Storage & EU CBAM Export Packhouses',
     ],
     specs: [
       { parameter: 'Module Technology', value: 'N-Type Double-Glass Bifacial (550W–570W+)' },
-      { parameter: 'Mount Orientation', value: '90° Vertical (East-West or North-South)' },
-      { parameter: 'Ground Clearance', value: '600 mm – 1,200+ mm (Livestock Safe)' },
-      { parameter: 'Structural Posts', value: '2.4m Treated Gum Poles / Galvanized I-Beams' },
-      { parameter: 'Bifacial Albedo Gain', value: 'Up to 20% – 30% (Surface Dependent)' },
-      { parameter: 'Compliance', value: 'SANS 10142-1 COC & NDB Grant Ready' },
+      { parameter: 'Structural Posts', value: 'Independent Driven 2.4m I-Beams / Treated Posts' },
+      { parameter: 'Veld-Fire Clearance', value: '600 – 1,200+ mm Gravel Firebreak Corridor' },
+      { parameter: 'Storm & Security', value: 'SANS 10160-3 (180 km/h) · Shear Bolts · Nemtek Ready' },
+      { parameter: 'Bifacial Albedo Gain', value: '+20% to +30% vs. Monofacial Vertical' },
+      { parameter: 'Compliance & Finance', value: 'SANS 10142-1-2 CoC · NRS 097-2-1 · DFI & NDB Green Finance Ready' },
     ],
     imageUrl: 'images/vertx-agri-fence-4k.jpg',
   },
@@ -66,7 +66,7 @@ const PRODUCTS: ProductPillar[] = [
     installationPrinciple:
       'Chemically bonded directly to steel or membrane roof substrates using proprietary Sika® structural adhesive. Zero mechanical roof penetrations preserve existing waterproofing guarantees.',
     performanceNote:
-      'Wind-tunnel tested up to 180 km/h with negative lift coefficients. Vertical 90° geometry prevents particulate fallout and industrial dust accumulation, maintaining consistent yield and clear HVAC maintenance corridors.',
+      'Engineered to SANS 10160-3 (180 km/h wind load rating) with negative lift coefficients. Vertical 90° geometry prevents particulate fallout and industrial dust accumulation, maintaining consistent yield and clear HVAC maintenance corridors.',
     applications: [
       'Load-Limited Warehouse & Factory Roofs',
       'Shopping Centers & Retail Box Roofs (6 PM Peak Alignment)',
@@ -76,9 +76,9 @@ const PRODUCTS: ProductPillar[] = [
     specs: [
       { parameter: 'System Distributed Weight', value: '< 10 kg/m² (Modules + Racking)' },
       { parameter: 'Mounting Method', value: 'Sika® Structural Chemical Bond (Zero Penetration)' },
-      { parameter: 'Wind Load Rating', value: 'Hurricane Rated (Tested up to 180 km/h)' },
+      { parameter: 'Wind Load Rating', value: 'SANS 10160-3 Engineered (180 km/h)' },
       { parameter: 'Tilt Geometry', value: '90° Vertical Self-Cleaning Profile' },
-      { parameter: 'Performance Warranty', value: '25-Year Linear Module / 10-Year Racking' },
+      { parameter: 'Electrical Sign-Off', value: 'DoEL IE/MIE · SANS 10142-1-2 CoC & NRS 097-2-1' },
       { parameter: 'Tax Incentive Eligibility', value: 'SARS Section 12B (100% Year-1) & 12L' },
     ],
     imageUrl: 'images/vertx-warehouse-roof-4k.jpg',
@@ -107,7 +107,7 @@ const PRODUCTS: ProductPillar[] = [
       { parameter: 'Row Spacing', value: 'Customizable for Botanical Light Penetration' },
       { parameter: 'Thermal Synergy', value: 'Evaporative Plant Cooling Yield Assist' },
       { parameter: 'Grid Integration', value: 'Single-Phase & Three-Phase Hybrid Ready' },
-      { parameter: 'Electrical Certification', value: 'SANS 10142-1 COC Issued per Installation' },
+      { parameter: 'Electrical Certification', value: 'DoEL IE/MIE · SANS 10142-1 / 10142-1-2 CoC & NRS 097-2-1' },
       { parameter: 'Maintenance Access', value: 'Full Walkable Corridor Clearance' },
     ],
     imageUrl: 'images/vertx-green-roof-4k.jpg',
@@ -355,6 +355,22 @@ export const ServicePillars: React.FC<ServicePillarsProps> = ({
                     <span>Industrial Datasheet (PDF)</span>
                   </button>
                 )}
+
+                <a
+                  href="#corporate-partnerships"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    const el = document.getElementById('corporate-partnerships');
+                    if (el) {
+                      const offset = el.getBoundingClientRect().top + window.pageYOffset - 84;
+                      window.scrollTo({ top: offset, behavior: 'smooth' });
+                    }
+                  }}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-sm border border-brand-gold/40 hover:border-brand-gold text-brand-forest dark:text-brand-gold text-xs font-mono uppercase tracking-wider transition-colors min-h-[46px] whitespace-nowrap shrink-0"
+                >
+                  <span>Corporate ESD &amp; Scope 3</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </a>
               </div>
             </div>
           </MotionDiv>

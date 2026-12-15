@@ -6,6 +6,7 @@ import { CredentialBar } from './components/CredentialBar';
 import { TrustSignals } from './components/TrustSignals';
 import { ServicePillars } from './components/ServicePillars';
 import { ComparisonTable } from './components/ComparisonTable';
+import { CorporateEsdSection, type EsdTrackOption } from './components/CorporateEsdSection';
 import { RentToOwn } from './components/RentToOwn';
 import { Calculator } from './components/Calculator';
 import { LeadForm } from './components/LeadForm';
@@ -44,6 +45,13 @@ const App: React.FC = () => {
   const [isSignUpOpen, setIsSignUpOpen] = useState(false);
   const [isAgriKitOpen, setIsAgriKitOpen] = useState(false);
   const [isReferFriendOpen, setIsReferFriendOpen] = useState(false);
+  const [selectedEsdTrack, setSelectedEsdTrack] = useState<EsdTrackOption | null>(null);
+  const [esdTriggerCount, setEsdTriggerCount] = useState(0);
+
+  const handleSelectEsdTrack = (track: EsdTrackOption) => {
+    setSelectedEsdTrack(track);
+    setEsdTriggerCount((prev) => prev + 1);
+  };
 
   useEffect(() => {
     try {
@@ -111,6 +119,9 @@ const App: React.FC = () => {
           {/* Engineering Comparison Matrix */}
           <ComparisonTable />
 
+          {/* Corporate ESD & Scope 3 Supply-Chain Partnerships (#corporate-partnerships) */}
+          <CorporateEsdSection onSelectEsdTrack={handleSelectEsdTrack} />
+
           {/* Core Pricing & Subscription Packages */}
           <RentToOwn />
 
@@ -123,20 +134,23 @@ const App: React.FC = () => {
               <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6 border-b border-brand-forest/10 dark:border-white/10 pb-8">
                 <div>
                   <span className="font-mono text-xs uppercase tracking-[0.25em] text-brand-gold-dark dark:text-brand-gold block mb-3">
-                    FEASIBILITY &amp; EPC QUOTATION DESK
+                    FEASIBILITY · SCOPE 3 · EPC &amp; CORPORATE ESD DESK
                   </span>
                   <h2 className="text-3xl md:text-5xl font-serif font-medium dark:text-brand-ivory text-brand-forest tracking-tight">
                     Solar Yield Simulation &amp; Site Assessment
                   </h2>
                 </div>
                 <p className="text-sm text-slate-600 dark:text-brand-sage max-w-md font-light leading-relaxed">
-                  Model your preliminary 20-year cumulative tariff offset with our interactive D3.js simulator and request a SANS 10142-1 compliant engineering proposal.
+                  Model your 20-year tariff offset, Scope 3 carbon avoided, and SARS Section 12B tax shield—or initiate a Dual-Track Corporate ESD briefing.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
                 <Calculator />
-                <LeadForm />
+                <LeadForm
+                  selectedEsdTrack={selectedEsdTrack}
+                  esdTriggerCount={esdTriggerCount}
+                />
               </div>
             </div>
           </section>

@@ -43,10 +43,10 @@ export const Credentials: React.FC = () => {
     },
     {
       icon: <CheckCircle2 className="w-7 h-7 text-brand-gold" />,
-      title: 'SANS 10142-1 Compliance',
-      value: 'Certificate of Compliance (COC)',
-      detail: 'Issued on every installation via registered Electrical Contracting Board (ECB) electrician.',
-      contact: 'ECB Registered'
+      title: 'Electrical & Grid-Code Governance',
+      value: 'DoEL-Registered Contractor (IE/MIE)',
+      detail: 'Executed under DoEL-Registered Electrical Contractor (IE/MIE) general control & supervision — SANS 10142-1 / 10142-1-2 CoC & NRS 097-2-1 grid-code compliant.',
+      contact: 'SANS 10142-1 / 10142-1-2 & NRS 097-2-1'
     }
   ];
 
@@ -103,6 +103,45 @@ export const Credentials: React.FC = () => {
               </div>
             </MotionDiv>
           ))}
+        </div>
+
+        {/* Structural, Insurance & Green Finance Governance Bar */}
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="bg-white dark:bg-brand-black p-6 rounded-sm border border-brand-forest/10 dark:border-white/10">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-brand-gold-dark dark:text-brand-gold block mb-1.5">
+              STRUCTURAL ENGINEERING GOVERNANCE
+            </span>
+            <p className="text-base font-serif font-semibold text-brand-forest dark:text-brand-ivory mb-1.5">
+              SANS 10160-3 Wind Engineering
+            </p>
+            <p className="text-xs text-slate-600 dark:text-brand-sage/90 font-light leading-relaxed">
+              Vert-X vertical perimeter and roof sub-structures engineered to SANS 10160-3 wind-action loading (180 km/h rating) with site-specific foundation sign-off.
+            </p>
+          </div>
+
+          <div className="bg-white dark:bg-brand-black p-6 rounded-sm border border-brand-forest/10 dark:border-white/10">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-brand-gold-dark dark:text-brand-gold block mb-1.5">
+              RISK &amp; INDEMNITY GOVERNANCE
+            </span>
+            <p className="text-base font-serif font-semibold text-brand-forest dark:text-brand-ivory mb-1.5">
+              Project CAR &amp; Public Liability Insurance
+            </p>
+            <p className="text-xs text-slate-600 dark:text-brand-sage/90 font-light leading-relaxed">
+              Contractors&apos; All Risks (CAR) and Public Liability Insurance governance structured per commercial, agricultural, and corporate ESD deployment scope.
+            </p>
+          </div>
+
+          <div className="bg-white dark:bg-brand-black p-6 rounded-sm border border-brand-forest/10 dark:border-white/10">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-brand-gold-dark dark:text-brand-gold block mb-1.5">
+              DEVELOPMENT FINANCE ALIGNMENT
+            </span>
+            <p className="text-base font-serif font-semibold text-brand-forest dark:text-brand-ivory mb-1.5">
+              DFI &amp; NDB Green Finance Ready
+            </p>
+            <p className="text-xs text-slate-600 dark:text-brand-sage/90 font-light leading-relaxed">
+              Commercial EPC packs structured for DFI &amp; NDB green-finance facility due diligence, clearly delineated from statutory SANS electrical &amp; structural codes.
+            </p>
+          </div>
         </div>
       </div>
     </section>

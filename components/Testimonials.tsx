@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronLeft, ChevronRight, ShieldCheck, Building2, Sprout, Factory, Sun, CheckCircle2, ArrowUpRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ShieldCheck, Building2, Sprout, Factory, Sun, CheckCircle2, ArrowUpRight, Lock, Flame, Wind } from 'lucide-react';
 import { m as motion, AnimatePresence } from 'framer-motion';
 
 const MotionDiv = motion.div as any;
@@ -23,12 +23,12 @@ const VERIFIED_PROFILES: EngineeringProfile[] = [
     locationOrEntity: 'Gauteng · Vaal Region · Kalahari Agricultural Belt',
     verificationBadge: '4K Engineering Specification',
     summary:
-      'Engineered for commercial agriculture and livestock perimeters. Vertical 90° bifacial arrays integrate directly along farm boundaries and high-albedo sand corridors with 600 mm to 1.2 m+ ground clearance—preserving 100% of grazing land while driving 0.5 HP to 1.5 HP+ Three-Phase Solar VFD borehole pumps.',
+      'Engineered for South African commercial agriculture and security perimeters. Vertical 90° bifacial arrays mount on independent driven 2.4m hot-dip galvanized I-beams or treated structural posts—never hung on weak existing farm wire fences—with 600–1,200+ mm ground clearance above a gravel/firebreak corridor while driving 0.5 HP to 1.5 HP+ Solar VFD borehole pumps.',
     specifications: [
-      { label: 'Arable Land Loss', value: '0% (Boundary-Integrated)' },
-      { label: 'Ground Clearance', value: '600 mm – 1.2 m+ Livestock Safe' },
-      { label: 'Irrigation Drive', value: '0.5 HP – 1.5 HP+ Solar VFD' },
-      { label: 'Albedo Boost', value: '+20% to +30% (Kalahari Sand)' }
+      { label: 'Structural Foundation', value: 'Independent Driven 2.4m I-Beams / Posts' },
+      { label: 'Veld-Fire Clearance', value: '600 – 1,200+ mm Gravel Firebreak' },
+      { label: 'Highveld Wind Spec', value: 'SANS 10160-3 (180 km/h Rated)' },
+      { label: 'Bifacial Albedo Gain', value: '+20% to +30% vs. Monofacial Vertical' }
     ],
     imageUrl: 'images/vertx-borehole-vfd-4k.jpg'
   },
@@ -43,7 +43,7 @@ const VERIFIED_PROFILES: EngineeringProfile[] = [
     specifications: [
       { label: 'Distributed Dead Load', value: '< 10 kg/m² (Ultra-Lightweight)' },
       { label: 'Roof Attachment', value: 'Sika® Chemical Bond / Non-Penetrating' },
-      { label: 'Wind Load Rating', value: 'Up to 180 km/h (Aerodynamic)' },
+      { label: 'Wind Load Rating', value: 'SANS 10160-3 (180 km/h Engineered)' },
       { label: 'Capital Allowance', value: '100% SARS Section 12B (< 1 MW)' }
     ],
     imageUrl: 'images/vertx-warehouse-roof-4k.jpg'
@@ -53,14 +53,14 @@ const VERIFIED_PROFILES: EngineeringProfile[] = [
     category: 'APPLICATION ARCHITECTURE 03',
     title: 'Vert-X Estate & Commercial — Architectural Boundary & Hybrid Storage',
     locationOrEntity: 'Residential Estates & Commercial Precincts, SA',
-    verificationBadge: 'SANS 10142-1 Compliant Architecture',
+    verificationBadge: 'SANS 10142-1 / NRS 097-2-1 Architecture',
     summary:
       'Combines East-West vertical bifacial architectural boundary walls and high-efficiency monocrystalline arrays with LiFePO4 battery storage (5 kWh to 60 kWh+). Engineered to offset expensive morning and evening Time-of-Use (TOU) utility peaks while delivering seamless sub-10ms switchover during grid interruptions.',
     specifications: [
-      { label: 'Generation Profile', value: 'Dual-Peak (Morning & Evening)' },
+      { label: 'Generation Profile', value: 'Dual-Peak (Eskom AM & PM Peak)' },
       { label: 'Storage Chemistry', value: 'Tier-1 LiFePO4 (6,000+ Cycles)' },
       { label: 'Safety Governance', value: 'CETA ID: PSBE/ROY/20/100' },
-      { label: 'Electrical Sign-Off', value: 'SANS 10142-1 COC Issued' }
+      { label: 'Electrical Sign-Off', value: 'DoEL IE/MIE · SANS 10142-1-2 CoC' }
     ],
     imageUrl: 'images/vertx-commercial-estate-4k.jpg'
   },
@@ -267,6 +267,85 @@ export const Testimonials: React.FC = () => {
               </div>
             </MotionDiv>
           </AnimatePresence>
+        </div>
+
+        {/* South African Field-Hardened Engineering Strip for Carter Vert-X Walls */}
+        <div className="mt-14 pt-12 border-t border-brand-forest/10 dark:border-white/10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <span className="font-mono text-xs uppercase tracking-[0.25em] text-brand-gold-dark dark:text-brand-gold block mb-2">
+                CARTER VERT-X WALLS · INDEPENDENT DRIVEN STRUCTURAL ARCHITECTURE
+              </span>
+              <h3 className="text-2xl sm:text-3xl font-serif font-semibold text-brand-forest dark:text-brand-ivory">
+                South African Field-Hardened Engineering
+              </h3>
+            </div>
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-brand-sage font-light max-w-xl">
+              Every Vert-X Wall mounts on independent driven 2.4m hot-dip galvanized I-beams or treated structural posts—never hung on weak existing farm wire fences.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="p-7 rounded-sm bg-white dark:bg-brand-charcoal/70 border border-brand-forest/10 dark:border-white/10 hover:border-brand-gold/60 transition-colors flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-brand-gold-dark dark:text-brand-gold">
+                    01 · ANTI-THEFT PERIMETER SECURITY
+                  </span>
+                  <Lock className="w-5 h-5 text-brand-gold-dark dark:text-brand-gold" />
+                </div>
+                <h4 className="font-serif text-xl font-semibold text-brand-forest dark:text-brand-ivory mb-2.5">
+                  Hardened Security Perimeter
+                </h4>
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-brand-sage font-light leading-relaxed mb-4">
+                  Anti-tamper shear bolts, armoured galvanized steel DC conduit, Nemtek electric-fence top-bracket readiness, and string-break instant tamper alerts.
+                </p>
+              </div>
+              <p className="text-xs font-serif italic text-brand-gold-dark dark:text-brand-gold pt-3 border-t border-brand-forest/10 dark:border-white/10">
+                &ldquo;Your security perimeter now pays for itself.&rdquo;
+              </p>
+            </div>
+
+            <div className="p-7 rounded-sm bg-white dark:bg-brand-charcoal/70 border border-brand-forest/10 dark:border-white/10 hover:border-brand-gold/60 transition-colors flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-brand-gold-dark dark:text-brand-gold">
+                    02 · VELD-FIRE RESILIENCE
+                  </span>
+                  <Flame className="w-5 h-5 text-brand-gold-dark dark:text-brand-gold" />
+                </div>
+                <h4 className="font-serif text-xl font-semibold text-brand-forest dark:text-brand-ivory mb-2.5">
+                  Double-Glass Firebreak Corridor
+                </h4>
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-brand-sage font-light leading-relaxed mb-4">
+                  Non-combustible double-glass bifacial modules elevated at 600–1,200+ mm clearance above a specified gravel/firebreak corridor with fully enclosed steel DC cabling.
+                </p>
+              </div>
+              <p className="text-xs font-mono text-brand-forest dark:text-brand-ivory/85 pt-3 border-t border-brand-forest/10 dark:border-white/10 tabular-nums">
+                600 – 1,200+ mm Elevated Firebreak Spec
+              </p>
+            </div>
+
+            <div className="p-7 rounded-sm bg-white dark:bg-brand-charcoal/70 border border-brand-forest/10 dark:border-white/10 hover:border-brand-gold/60 transition-colors flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-brand-gold-dark dark:text-brand-gold">
+                    03 · HIGHVELD STORM ENGINEERING
+                  </span>
+                  <Wind className="w-5 h-5 text-brand-gold-dark dark:text-brand-gold" />
+                </div>
+                <h4 className="font-serif text-xl font-semibold text-brand-forest dark:text-brand-ivory mb-2.5">
+                  SANS 10160-3 Structural Wind Spec
+                </h4>
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-brand-sage font-light leading-relaxed mb-4">
+                  Engineered to SANS 10160-3 wind-action loading up to 180 km/h on independent driven structural foundations, backed by Project CAR &amp; Public Liability Insurance governance.
+                </p>
+              </div>
+              <p className="text-xs font-mono text-brand-forest dark:text-brand-ivory/85 pt-3 border-t border-brand-forest/10 dark:border-white/10 tabular-nums">
+                SANS 10160-3 · 180 km/h Wind Load Rating
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </section>

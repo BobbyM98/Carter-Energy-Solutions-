@@ -13,10 +13,10 @@ export const TrustSignals: React.FC = () => {
     {
       index: '01',
       icon: <TrendingUp className="h-6 w-6 text-brand-gold" strokeWidth={1.5} />,
-      title: 'Dual-Peak Irradiance Harvesting',
-      metric: 'AM & PM Generation Peaks',
+      title: 'Eskom Ruraflex / Megaflex ToU Peak Arbitrage',
+      metric: 'AM & PM Peak Tariff Alignment',
       description:
-        'Conventional north-facing tilted solar peaks exclusively at solar noon when industrial and residential tariff rates are lowest. East-West 90° Vertical Bifacial arrays capture low-angle morning (06:30–10:00) and late-afternoon (15:00–18:30) solar vectors, aligning generation directly with peak municipal demand windows.',
+        'Conventional north-facing tilted solar peaks at 12:00 noon during low-value Standard or municipal curtailment hours. East-West 90° Vertical Bifacial arrays peak at 06:30–10:00 and 16:00–19:00 directly inside Eskom AM & PM Peak windows (3x–4x off-peak rates), plus +20% to +30% bifacial albedo gain over monofacial vertical mounts.',
     },
     {
       index: '02',
@@ -24,7 +24,7 @@ export const TrustSignals: React.FC = () => {
       title: 'Zero Productive Land Loss & Passive Soiling Resistance',
       metric: '90° Self-Shedding Geometry',
       description:
-        'Vert-X Walls mount vertically along boundary lines and agricultural paddocks with 600mm to 1.2m+ ground clearance. Livestock and farm implements operate freely beneath and alongside the array while gravity naturally prevents dust accumulation in high-particulate zones.',
+        'Vert-X Walls mount on independent driven 2.4m hot-dip galvanized I-beams or treated structural posts (never hung on weak farm wire fences) with 600mm–1,200+ mm clearance—preserving grazing land while gravity prevents dust accumulation.',
     },
     {
       index: '03',
@@ -88,10 +88,10 @@ export const TrustSignals: React.FC = () => {
                 </div>
                 <div>
                   <div className="text-xs font-mono font-semibold text-brand-forest dark:text-brand-ivory uppercase tracking-wider">
-                    SANS 10142-1 Compliant
+                    DoEL-Registered IE/MIE Supervision
                   </div>
                   <div className="text-xs text-brand-charcoal/70 dark:text-brand-sage/75 mt-0.5">
-                    ECB Registered Electrical COC Issued
+                    SANS 10142-1 / 10142-1-2 CoC · NRS 097-2-1 Compliant
                   </div>
                 </div>
               </div>
@@ -106,15 +106,15 @@ export const TrustSignals: React.FC = () => {
             transition={{ duration: 0.6, delay: 0.15 }}
             className="lg:col-span-6 flex flex-col justify-between gap-6"
           >
-            {/* Interactive Technical Diagram: Dual-Peak Generation Profile */}
+            {/* Interactive Technical Diagram: Eskom Ruraflex / Megaflex Peak Tariff Arbitrage */}
             <div className="bg-white dark:bg-brand-charcoal p-6 sm:p-8 rounded-sm border border-brand-charcoal/10 dark:border-brand-sage/15 shadow-sm">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-brand-charcoal/10 dark:border-brand-sage/10">
                 <div>
                   <div className="text-[11px] font-mono uppercase tracking-widest text-brand-gold-dark dark:text-brand-gold">
-                    PHOTOVOLTAIC GENERATION PROFILE
+                    ESKOM RURAFLEX / MEGAFLEX · TIME-OF-USE PEAK ARBITRAGE
                   </div>
                   <h3 className="text-xl font-serif font-semibold text-brand-forest dark:text-brand-ivory mt-0.5">
-                    90° Bifacial East-West vs. Conventional Tilted Array
+                    Carter Vert-X 90° East–West vs. Standard Noon-Tilted Solar
                   </h3>
                 </div>
                 {/* Interactive Filter Control */}
@@ -150,49 +150,66 @@ export const TrustSignals: React.FC = () => {
                         : 'text-brand-charcoal/70 dark:text-brand-sage/75 hover:text-brand-forest dark:hover:text-brand-ivory'
                     }`}
                   >
-                    Standard 25°
+                    Noon-Tilted
                   </button>
                 </div>
               </div>
 
               {/* SVG Engineering Curve */}
-              <div className="relative w-full aspect-[16/8] min-h-[175px]">
-                <svg viewBox="0 0 500 200" className="w-full h-full overflow-visible" aria-label="Solar generation curve comparing Vertical Bifacial AM and PM peaks against conventional midday peak">
+              <div className="relative w-full aspect-[16/8.6] min-h-[190px]">
+                <svg
+                  viewBox="0 0 500 220"
+                  className="w-full h-full overflow-visible"
+                  aria-label="Eskom Ruraflex and Megaflex Time-of-Use Peak Tariff Arbitrage curve comparing Carter Vert-X 90-degree East-West Bifacial dual peaks against Standard Noon-Tilted Solar"
+                >
                   <defs>
                     <linearGradient id="vertxGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#D6BE82" stopOpacity="0.32" />
-                      <stop offset="100%" stopColor="#D6BE82" stopOpacity="0.0" />
+                      <stop offset="0%" stopColor="#D6BE82" stopOpacity="0.35" />
+                      <stop offset="100%" stopColor="#D6BE82" stopOpacity="0.02" />
                     </linearGradient>
                     <linearGradient id="convGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#BBC9C1" stopOpacity="0.22" />
-                      <stop offset="100%" stopColor="#BBC9C1" stopOpacity="0.0" />
+                      <stop offset="0%" stopColor="#94A3B8" stopOpacity="0.2" />
+                      <stop offset="100%" stopColor="#94A3B8" stopOpacity="0.0" />
                     </linearGradient>
                   </defs>
 
                   {/* Horizontal Reference Lines */}
-                  <line x1="40" y1="30" x2="480" y2="30" stroke="currentColor" className="text-brand-charcoal/10 dark:text-brand-sage/10" strokeDasharray="3 3" />
-                  <line x1="40" y1="95" x2="480" y2="95" stroke="currentColor" className="text-brand-charcoal/10 dark:text-brand-sage/10" strokeDasharray="3 3" />
-                  <line x1="40" y1="160" x2="480" y2="160" stroke="currentColor" className="text-brand-charcoal/20 dark:text-brand-sage/25" />
+                  <line x1="36" y1="42" x2="484" y2="42" stroke="currentColor" className="text-brand-charcoal/10 dark:text-brand-sage/10" strokeDasharray="3 3" />
+                  <line x1="36" y1="106" x2="484" y2="106" stroke="currentColor" className="text-brand-charcoal/10 dark:text-brand-sage/10" strokeDasharray="3 3" />
+                  <line x1="36" y1="174" x2="484" y2="174" stroke="currentColor" className="text-brand-charcoal/25 dark:text-brand-sage/25" />
 
-                  {/* Peak Tariff Shaded Zones (AM & PM) */}
-                  <rect x="85" y="20" width="85" height="140" fill="#D6BE82" fillOpacity="0.06" />
-                  <rect x="345" y="20" width="90" height="140" fill="#D6BE82" fillOpacity="0.06" />
-                  <text x="127" y="16" textAnchor="middle" className="fill-brand-gold-dark dark:fill-brand-gold text-[8px] font-mono uppercase">
-                    AM Peak Demand
+                  {/* Shaded Gold Eskom AM & PM Peak Tariff Windows (3x–4x Off-Peak Rates) */}
+                  <rect x="64" y="28" width="114" height="146" fill="#D6BE82" fillOpacity="0.14" stroke="#D6BE82" strokeOpacity="0.35" strokeWidth="0.75" />
+                  <rect x="348" y="28" width="116" height="146" fill="#D6BE82" fillOpacity="0.14" stroke="#D6BE82" strokeOpacity="0.35" strokeWidth="0.75" />
+
+                  {/* Peak Tariff Window Annotations */}
+                  <text x="121" y="13" textAnchor="middle" className="fill-brand-gold-dark dark:fill-brand-gold text-[8px] font-mono font-bold uppercase">
+                    ESKOM AM PEAK (06:30–10:00)
                   </text>
-                  <text x="390" y="16" textAnchor="middle" className="fill-brand-gold-dark dark:fill-brand-gold text-[8px] font-mono uppercase">
-                    PM Peak Demand
+                  <text x="121" y="23" textAnchor="middle" className="fill-brand-charcoal/70 dark:fill-brand-sage text-[7.5px] font-mono">
+                    3x–4x Off-Peak Tariff
                   </text>
 
-                  {/* Conventional Single-Peak Curve */}
+                  <text x="262" y="23" textAnchor="middle" className="fill-slate-500 dark:fill-brand-sage/65 text-[7.5px] font-mono uppercase">
+                    Standard / Curtailed Noon
+                  </text>
+
+                  <text x="406" y="13" textAnchor="middle" className="fill-brand-gold-dark dark:fill-brand-gold text-[8px] font-mono font-bold uppercase">
+                    ESKOM PM PEAK (16:00–19:00)
+                  </text>
+                  <text x="406" y="23" textAnchor="middle" className="fill-brand-charcoal/70 dark:fill-brand-sage text-[7.5px] font-mono">
+                    3x–4x Off-Peak Tariff
+                  </text>
+
+                  {/* Standard Noon-Tilted Solar Curve (Dashed) */}
                   {(activeCurve === 'both' || activeCurve === 'conventional') && (
                     <g>
                       <path
-                        d="M 55 160 C 140 160, 195 32, 260 32 C 325 32, 380 160, 465 160 L 465 160 L 55 160 Z"
+                        d="M 52 174 C 138 174, 194 44, 262 44 C 330 44, 384 174, 468 174 L 468 174 L 52 174 Z"
                         fill="url(#convGrad)"
                       />
                       <path
-                        d="M 55 160 C 140 160, 195 32, 260 32 C 325 32, 380 160, 465 160"
+                        d="M 52 174 C 138 174, 194 44, 262 44 C 330 44, 384 174, 468 174"
                         fill="none"
                         stroke="#94A3B8"
                         strokeWidth="2"
@@ -201,47 +218,67 @@ export const TrustSignals: React.FC = () => {
                     </g>
                   )}
 
-                  {/* Vert-X Dual-Peak Curve (East-West 90 deg Bifacial) */}
+                  {/* Carter Vert-X 90° East-West Bifacial Dual-Peak Curve (Solid Gold) */}
                   {(activeCurve === 'both' || activeCurve === 'vertx') && (
                     <g>
                       <path
-                        d="M 50 160 C 80 140, 105 42, 138 42 C 185 42, 220 112, 260 112 C 300 112, 335 40, 382 40 C 415 40, 440 140, 470 160 L 470 160 L 50 160 Z"
+                        d="M 46 174 C 72 148, 92 52, 126 52 C 176 52, 218 124, 262 124 C 306 124, 350 50, 398 50 C 432 50, 452 148, 478 174 L 478 174 L 46 174 Z"
                         fill="url(#vertxGrad)"
                       />
                       <path
-                        d="M 50 160 C 80 140, 105 42, 138 42 C 185 42, 220 112, 260 112 C 300 112, 335 40, 382 40 C 415 40, 440 140, 470 160"
+                        d="M 46 174 C 72 148, 92 52, 126 52 C 176 52, 218 124, 262 124 C 306 124, 350 50, 398 50 C 432 50, 452 148, 478 174"
                         fill="none"
                         stroke="#D6BE82"
                         strokeWidth="3"
                       />
-                      <circle cx="138" cy="42" r="4" fill="#D6BE82" />
-                      <circle cx="382" cy="40" r="4" fill="#D6BE82" />
+                      <circle cx="126" cy="52" r="4" fill="#D6BE82" />
+                      <circle cx="398" cy="50" r="4" fill="#D6BE82" />
                     </g>
                   )}
 
                   {/* Time Axis Labels */}
-                  <text x="60" y="180" textAnchor="middle" className="fill-brand-charcoal/60 dark:fill-brand-sage/60 text-[9px] font-mono">06:00</text>
-                  <text x="140" y="180" textAnchor="middle" className="fill-brand-charcoal/80 dark:fill-brand-ivory text-[9px] font-mono font-semibold">08:30</text>
-                  <text x="260" y="180" textAnchor="middle" className="fill-brand-charcoal/60 dark:fill-brand-sage/60 text-[9px] font-mono">12:00</text>
-                  <text x="382" y="180" textAnchor="middle" className="fill-brand-charcoal/80 dark:fill-brand-ivory text-[9px] font-mono font-semibold">16:30</text>
-                  <text x="460" y="180" textAnchor="middle" className="fill-brand-charcoal/60 dark:fill-brand-sage/60 text-[9px] font-mono">18:30</text>
+                  <text x="64" y="194" textAnchor="middle" className="fill-brand-charcoal/70 dark:fill-brand-sage/75 text-[8.5px] font-mono">06:30</text>
+                  <text x="178" y="194" textAnchor="middle" className="fill-brand-charcoal/85 dark:fill-brand-ivory text-[8.5px] font-mono font-semibold">10:00</text>
+                  <text x="262" y="194" textAnchor="middle" className="fill-brand-charcoal/60 dark:fill-brand-sage/60 text-[8.5px] font-mono">12:00</text>
+                  <text x="348" y="194" textAnchor="middle" className="fill-brand-charcoal/85 dark:fill-brand-ivory text-[8.5px] font-mono font-semibold">16:00</text>
+                  <text x="464" y="194" textAnchor="middle" className="fill-brand-charcoal/70 dark:fill-brand-sage/75 text-[8.5px] font-mono">19:00</text>
                 </svg>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-4 pt-3 text-xs text-brand-charcoal/70 dark:text-brand-sage/75 border-t border-brand-charcoal/10 dark:border-brand-sage/10">
-                <div className="flex items-center gap-4">
-                  <span className="inline-flex items-center gap-2 font-mono">
-                    <span className="w-3 h-0.5 bg-brand-gold inline-block" />
-                    Vert-X 90° Bifacial (East-West)
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-3 text-xs text-brand-charcoal/70 dark:text-brand-sage/75 border-t border-brand-charcoal/10 dark:border-brand-sage/10">
+                <div className="flex flex-wrap items-center gap-4">
+                  <span className="inline-flex items-center gap-2 font-mono text-[11px]">
+                    <span className="w-3.5 h-0.5 bg-brand-gold inline-block" />
+                    Carter Vert-X 90° East–West Bifacial
                   </span>
-                  <span className="inline-flex items-center gap-2 font-mono">
-                    <span className="w-3 h-0.5 bg-slate-400 inline-block border-b border-dashed" />
-                    Conventional Tilted (Noon Peak)
+                  <span className="inline-flex items-center gap-2 font-mono text-[11px]">
+                    <span className="w-3.5 h-0.5 bg-slate-400 inline-block border-b border-dashed" />
+                    Standard Noon-Tilted Solar
                   </span>
                 </div>
                 <span className="text-[11px] italic">
-                  *Illustrative irradiance profile; site yield depends on azimuth &amp; surface albedo.
+                  +20% to +30% bifacial albedo gain over monofacial vertical mounts (site albedo dependent).
                 </span>
+              </div>
+
+              {/* Financial Advantage Highlights Beneath Chart */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5 pt-5 border-t border-brand-charcoal/10 dark:border-brand-sage/10">
+                <div className="p-4 rounded-sm bg-brand-ivory/80 dark:bg-brand-black/60 border border-brand-gold/30">
+                  <div className="font-mono text-[10px] uppercase tracking-widest text-brand-gold-dark dark:text-brand-gold mb-1">
+                    PEAK TARIFF ARBITRAGE VALUE
+                  </div>
+                  <p className="text-xs sm:text-sm font-medium text-brand-forest dark:text-brand-ivory leading-snug">
+                    Up to 2x–2.5x higher Rand savings per self-consumed kWh during Eskom AM &amp; PM Peak windows, while avoiding midday municipal curtailment.
+                  </p>
+                </div>
+                <div className="p-4 rounded-sm bg-brand-ivory/80 dark:bg-brand-black/60 border border-brand-gold/30">
+                  <div className="font-mono text-[10px] uppercase tracking-widest text-brand-gold-dark dark:text-brand-gold mb-1">
+                    STORAGE CAPEX OPTIMISATION
+                  </div>
+                  <p className="text-xs sm:text-sm font-medium text-brand-forest dark:text-brand-ivory leading-snug">
+                    30%–40% smaller LiFePO4 battery sizing required for morning irrigation/milking &amp; evening packhouse shifts.
+                  </p>
+                </div>
               </div>
             </div>
 

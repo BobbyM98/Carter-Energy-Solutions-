@@ -9,10 +9,11 @@ export const TendersAndProcurement: React.FC = () => {
     "Company Profile — Carter Energy Solutions (PTY) Ltd",
     "CIPC Certificate of Incorporation (2025/852718/07)",
     "SARS Tax Clearance / Registration (9218382282)",
-    "B-BBEE Level 1 Certificate",
-    "CETA Accredited Working on Heights Certificate",
-    "Subcontractor Agreement with registered ECB electrician",
-    "ESD/CSI Proposal template"
+    "B-BBEE Level 1 Certificate (100% Black-Owned EME · 135% Preferential Procurement)",
+    "CETA Accredited Working on Heights Certificate (ACC/20/07/00029 · PSBE/ROY/20/100)",
+    "DoEL-Registered Electrical Contractor (IE/MIE) general control & supervision — SANS 10142-1 / 10142-1-2 CoC & NRS 097-2-1 grid-code compliance",
+    "SANS 10160-3 Structural Wind Engineering (180 km/h) & Project CAR / Public Liability Insurance Governance",
+    "Turnkey Corporate ESD / SANAS Verification Evidence Pack & DFI / NDB Green Finance Documentation"
   ];
 
   return (

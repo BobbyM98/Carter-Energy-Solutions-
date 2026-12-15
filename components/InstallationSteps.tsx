@@ -36,9 +36,9 @@ const STEPS = [
   {
     id: '05',
     icon: <Power className="w-6 h-6" />,
-    title: 'Commissioning & SANS COC',
+    title: 'Commissioning & SANS CoC',
     description:
-      'Comprehensive string testing, grid synchronization, and issuance of a SANS 10142-1 Certificate of Compliance via our registered ECB electrician.',
+      'String testing and grid synchronization executed under DoEL-Registered Electrical Contractor (IE/MIE) general control & supervision — SANS 10142-1 / 10142-1-2 CoC & NRS 097-2-1 grid-code compliant.',
   },
 ];
 

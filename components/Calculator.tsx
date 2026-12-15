@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { TrendingUp, Zap, Info, FileText, ShieldCheck, Download, Compass } from 'lucide-react';
+import { TrendingUp, Zap, Info, FileText, ShieldCheck, Download, Compass, Leaf } from 'lucide-react';
 import { RoiChart } from './RoiChart';
 
 export const Calculator: React.FC = () => {
@@ -18,6 +18,14 @@ export const Calculator: React.FC = () => {
   const estimatedOffsetKwh = Math.round(estimatedMonthlyKwhDemand * yieldFactor);
   const recommendedKwp = monthlyBill > 0 ? Math.max(4.55, Number((estimatedOffsetKwh / 150).toFixed(1))) : 0;
   const estimatedPanels = monthlyBill > 0 ? Math.max(8, Math.ceil((recommendedKwp * 1000) / 550)) : 0;
+
+  // Scope 3 Carbon Avoided (0.98 tCO2e per MWh Eskom grid emissions factor — GHG Protocol / EU CBAM ready)
+  const annualOffsetMwh = (estimatedOffsetKwh * 12) / 1000;
+  const annualScope3Tonnes = monthlyBill > 0 ? Number((annualOffsetMwh * 0.98).toFixed(1)) : 0;
+
+  // Indicative Commercial System CAPEX (~R 15,500 / kWp turnkey EPC benchmark) & SARS Section 12B 27% Corporate Tax Shield (< 1 MW)
+  const indicativeCapex = monthlyBill > 0 ? Math.round(recommendedKwp * 15500) : 0;
+  const section12bTaxShield = monthlyBill > 0 ? Math.round(indicativeCapex * 0.27) : 0;
 
   const exportToPDF = async () => {
     if (monthlyBill <= 0) return;
@@ -168,34 +176,38 @@ export const Calculator: React.FC = () => {
 
     drawDivider(149, '#E2E8F0');
 
-    // 3. TAX & SARS INCENTIVES
+    // 3. SCOPE 3 CARBON & SARS SECTION 12B TAX SHIELD
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(11);
     doc.setTextColor('#102C26');
-    doc.text('3. SOUTH AFRICAN TAX INCENTIVES (SECTION 12B & 12L)', 20, 159);
+    doc.text('3. SCOPE 3 CARBON AVOIDED & SARS SECTION 12B TAX SHIELD', 20, 159);
 
     doc.setFillColor('#FFFBEB');
     doc.setDrawColor('#FDE68A');
     doc.setLineWidth(0.4);
-    doc.rect(20, 164, 170, 40, 'FD');
+    doc.rect(20, 164, 170, 42, 'FD');
 
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(8.5);
     doc.setTextColor('#B45309');
-    doc.text('SARS INCOME TAX ALLOWANCES', 25, 170);
+    doc.text(
+      `SCOPE 3 AVOIDED: ~${annualScope3Tonnes} tCO2e/yr (0.98 tCO2e/MWh Eskom Factor)   |   12B TAX SHIELD (27%): ~R ${section12bTaxShield.toLocaleString()}`,
+      25,
+      170
+    );
 
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8);
     doc.setTextColor('#78350F');
     const sarsText1 =
-      'Section 12B (Income Tax Act): Qualifying commercial renewable energy installations under 1 MW are eligible for a 100% accelerated depreciation allowance in Year 1 when brought into use for trade (subject to independent tax advisor verification).';
+      `Section 12B (Income Tax Act): Qualifying commercial PV systems under 1 MW qualify for a 100% Year-1 accelerated depreciation deduction (indicative 27% corporate tax shield of ~R ${section12bTaxShield.toLocaleString()} on ~R ${indicativeCapex.toLocaleString()} indicative CAPEX, subject to tax advisor sign-off).`;
     const splitSars1 = doc.splitTextToSize(sarsText1, 160);
-    doc.text(splitSars1, 25, 175);
+    doc.text(splitSars1, 25, 176);
 
     const sarsText2 =
-      'Section 12L (Extended to 31 Dec 2030): Provides tax deductions for verified baseline energy efficiency savings measured in accordance with SANEDI regulations.';
+      'GHG Protocol / EU CBAM & Blended ESD Finance: Auditable Scope 3 kWh displacement supports export decarbonisation disclosures. Pairing a 40%–50% Corporate ESD grant with 60-month Rent-to-Own unlocks 2x–2.5x more supplier sites.';
     const splitSars2 = doc.splitTextToSize(sarsText2, 160);
-    doc.text(splitSars2, 25, 191);
+    doc.text(splitSars2, 25, 192);
 
     // 4. ENGINEERING DISCLAIMER
     doc.setFont('helvetica', 'bold');
@@ -463,18 +475,53 @@ export const Calculator: React.FC = () => {
             <RoiChart monthlyBill={monthlyBill} />
           </div>
 
-          {/* Section 12B & 12L Tax Incentive Box */}
+          {/* Scope 3 Carbon & SARS Section 12B Tax Shield Readouts */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div className="p-4 rounded-sm bg-brand-ivory/75 dark:bg-brand-black/60 border border-brand-forest/15 dark:border-white/10">
+              <div className="flex items-center justify-between gap-2 mb-1.5">
+                <span className="font-mono text-[10px] uppercase tracking-widest text-emerald-700 dark:text-emerald-400 font-semibold">
+                  Annual Scope 3 Carbon Avoided
+                </span>
+                <Leaf className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 shrink-0" />
+              </div>
+              <p className="text-2xl font-serif font-semibold text-brand-forest dark:text-brand-ivory tabular-nums">
+                {monthlyBill > 0 ? `~${annualScope3Tonnes.toLocaleString()} tCO2e/yr` : '0 tCO2e/yr'}
+              </p>
+              <span className="block text-[10px] text-slate-600 dark:text-brand-sage/85 mt-1 leading-snug">
+                Modeled at 0.98 tCO2e/MWh (Eskom grid factor) · GHG Protocol &amp; EU CBAM export ready.
+              </span>
+            </div>
+
+            <div className="p-4 rounded-sm bg-brand-ivory/75 dark:bg-brand-black/60 border border-brand-gold/35">
+              <div className="flex items-center justify-between gap-2 mb-1.5">
+                <span className="font-mono text-[10px] uppercase tracking-widest text-brand-gold-dark dark:text-brand-gold font-semibold">
+                  SARS Section 12B Tax Shield
+                </span>
+                <ShieldCheck className="w-3.5 h-3.5 text-brand-gold-dark dark:text-brand-gold shrink-0" />
+              </div>
+              <p className="text-2xl font-serif font-semibold text-brand-gold-dark dark:text-brand-gold tabular-nums">
+                R {monthlyBill > 0 ? section12bTaxShield.toLocaleString() : '0'}
+              </p>
+              <span className="block text-[10px] text-slate-600 dark:text-brand-sage/85 mt-1 leading-snug tabular-nums">
+                27% corporate tax shield (100% Year-1 depreciation &lt; 1 MW) on ~R {indicativeCapex.toLocaleString()} indicative CAPEX.
+              </span>
+            </div>
+          </div>
+
+          {/* Section 12B, 12L & Blended ESD Finance Callout */}
           <div className="p-4 bg-brand-gold/10 border border-brand-gold/30 rounded-sm relative overflow-hidden">
             <div className="absolute top-0 right-0 p-2 opacity-5 pointer-events-none">
               <FileText className="w-20 h-20 text-brand-gold" />
             </div>
-            <div className="relative z-10">
-              <h4 className="flex items-center gap-2 font-mono font-bold dark:text-brand-gold text-brand-gold-dark mb-1.5 text-xs uppercase tracking-wider">
-                <ShieldCheck className="w-4 h-4" /> SARS Section 12B &amp; 12L Tax Allowances
+            <div className="relative z-10 space-y-2">
+              <h4 className="flex items-center gap-2 font-mono font-bold dark:text-brand-gold text-brand-gold-dark text-xs uppercase tracking-wider">
+                <ShieldCheck className="w-4 h-4" /> Section 12B Tax Shield &amp; Blended ESD Finance
               </h4>
               <p className="text-xs dark:text-brand-sage text-slate-700 leading-relaxed">
-                <strong className="text-brand-forest dark:text-brand-ivory">Section 12B:</strong> Qualifying commercial PV systems &lt;1 MW are eligible for a 100% Year-1 accelerated depreciation allowance.{' '}
-                <strong className="text-brand-forest dark:text-brand-ivory">Section 12L:</strong> Energy efficiency allowances remain active through 31 Dec 2030.
+                <strong className="text-brand-forest dark:text-brand-ivory">Section 12B (&lt;1 MW):</strong> 100% Year-1 accelerated depreciation (27% corporate income tax shield), alongside Section 12L energy-efficiency allowances extended to 31 Dec 2030.
+              </p>
+              <p className="text-xs dark:text-brand-sage text-slate-700 leading-relaxed pt-1 border-t border-brand-gold/20">
+                <strong className="text-brand-forest dark:text-brand-ivory">Blended ESD Finance:</strong> Pairing a 40%–50% Corporate ESD grant with our 60-month Rent-to-Own structure unlocks <strong className="text-brand-forest dark:text-brand-ivory">2x–2.5x more supplier sites</strong> per budget cycle.
               </p>
             </div>
           </div>

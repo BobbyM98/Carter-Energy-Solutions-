@@ -7,6 +7,13 @@ export default defineConfig({
     tailwindcss(),
     react()
   ],
+  server: {
+    host: '0.0.0.0',
+    port: 3000,
+    strictPort: true,
+    allowedHosts: true,
+    hmr: false
+  },
   base: './',
   build: {
     target: 'es2020',

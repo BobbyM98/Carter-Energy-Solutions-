@@ -46,7 +46,7 @@ export const AgriKitModal: React.FC<AgriKitModalProps> = ({ isOpen, onClose }) =
                         <span className="px-2 py-1 bg-green-600/10 text-green-600 dark:text-green-400 border border-green-600/20 text-xs font-bold uppercase tracking-widest rounded-sm">Agricultural Series</span>
                     </div>
                     <h2 className="text-2xl font-serif font-bold dark:text-white text-brand-black">Solar Pump & Fence Kits</h2>
-                    <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">SANS/NDB Compliant. Irrigation-Ready Design.</p>
+                    <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">SANS 10142-1 / 10160-3 Engineered · DFI &amp; NDB Green Finance Ready.</p>
                 </div>
                 <button 
                   onClick={onClose}
@@ -78,10 +78,10 @@ export const AgriKitModal: React.FC<AgriKitModalProps> = ({ isOpen, onClose }) =
                         <div className="p-4 bg-white dark:bg-brand-black rounded-sm border border-brand-gold/20 shadow-sm">
                             <div className="text-xs font-bold text-slate-500 uppercase mb-1">Botswana</div>
                             <div className="text-brand-gold font-bold text-lg mb-1 flex items-center gap-2">
-                                65% NDB Subsidy <ShieldCheck className="w-4 h-4" />
+                                DFI &amp; NDB Green Finance <ShieldCheck className="w-4 h-4" />
                             </div>
                             <div className="text-xs text-slate-500 dark:text-slate-400">
-                                National Development Bank agricultural grant compliant system design.
+                                DFI &amp; National Development Bank agricultural green-finance ready system architecture (distinct from SANS electrical/structural standards).
                             </div>
                         </div>
                     </div>
@@ -135,18 +135,18 @@ export const AgriKitModal: React.FC<AgriKitModalProps> = ({ isOpen, onClose }) =
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
                         <div className="p-4 bg-white dark:bg-brand-black border border-slate-200 dark:border-white/10 rounded-sm">
                             <div className="text-brand-gold mb-2"><Ruler className="w-5 h-5" /></div>
-                            <div className="font-bold text-sm mb-1 dark:text-white">Post Material</div>
-                            <div className="text-xs text-slate-500 dark:text-slate-400">2.4m Treated Gum Poles (Standard) or Galvanized I-Beams (Premium).</div>
+                            <div className="font-bold text-sm mb-1 dark:text-white">Independent Structural Posts</div>
+                            <div className="text-xs text-slate-500 dark:text-slate-400">Driven 2.4m Hot-Dip Galvanized I-Beams or Treated Structural Posts (never hung on weak existing farm wire fences).</div>
                         </div>
                         <div className="p-4 bg-white dark:bg-brand-black border border-slate-200 dark:border-white/10 rounded-sm">
                             <div className="text-brand-gold mb-2"><Settings className="w-5 h-5" /></div>
-                            <div className="font-bold text-sm mb-1 dark:text-white">Mounting</div>
-                            <div className="text-xs text-slate-500 dark:text-slate-400">Landscape mode. Stacked 1-high or 2-high between posts depending on pump size.</div>
+                            <div className="font-bold text-sm mb-1 dark:text-white">Field-Hardened Mounting</div>
+                            <div className="text-xs text-slate-500 dark:text-slate-400">SANS 10160-3 (180 km/h) landscape mount with anti-tamper shear bolts, armoured DC conduit &amp; Nemtek top-bracket readiness.</div>
                         </div>
                         <div className="p-4 bg-white dark:bg-brand-black border border-slate-200 dark:border-white/10 rounded-sm">
                             <div className="text-brand-gold mb-2"><Ruler className="w-5 h-5" /></div>
-                            <div className="font-bold text-sm mb-1 dark:text-white">Clearance</div>
-                            <div className="text-xs text-slate-500 dark:text-slate-400">Top @ 2.1m. Bottom @ 600mm (allows small livestock/grass to pass).</div>
+                            <div className="font-bold text-sm mb-1 dark:text-white">Veld-Fire Clearance</div>
+                            <div className="text-xs text-slate-500 dark:text-slate-400">Double-glass modules at 600–1,200+ mm clearance above gravel/firebreak corridor with enclosed steel cabling.</div>
                         </div>
                     </div>
                 </div>
