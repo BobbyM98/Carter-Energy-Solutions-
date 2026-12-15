@@ -37,72 +37,94 @@ export const Calculator: React.FC = () => {
       format: 'a4'
     });
 
+    const pageWidth = 210;
+    const marginX = 18;
+    const contentWidth = pageWidth - marginX * 2; // 174mm
+    const rightX = pageWidth - marginX; // 192mm
+    const refNumber = `CES-ROI-${Math.floor(100000 + Math.random() * 900000)}`;
+
     const drawDivider = (yPos: number, color: string = '#E2E8F0') => {
       doc.setDrawColor(color);
       doc.setLineWidth(0.3);
-      doc.line(20, yPos, 190, yPos);
+      doc.line(marginX, yPos, rightX, yPos);
     };
 
-    // Top Accent Border Line: Muted Gold
+    // Deep Forest Header Band (matches official 7-page CENERGYS boardroom styling)
+    doc.setFillColor('#102C26');
+    doc.rect(0, 0, pageWidth, 38, 'F');
     doc.setFillColor('#D6BE82');
-    doc.rect(0, 0, 210, 6, 'F');
+    doc.rect(0, 38, pageWidth, 1.8, 'F');
 
-    // Header Branding Section
-    doc.setTextColor('#102C26');
+    // Left Brand Identity (max ~85mm wide — zero risk of colliding with right column)
+    doc.setTextColor('#F5F3EB');
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(18);
-    doc.text('CENERGYS | CARTER ENERGY SOLUTIONS', 20, 24);
+    doc.setFontSize(14);
+    doc.text('CENERGYS  |  CARTER ENERGY', marginX, 14);
 
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(8.5);
-    doc.setTextColor('#64748B');
-    doc.text('Carter Energy Solutions (Pty) Ltd | Reg: 2025/852718/07 | B-BBEE Level 1', 20, 29);
-    doc.text('Tel: +27 60 292 4523 | Email: info@cenergys.space | https://cenergys.space', 20, 34);
-
-    // Document Header Metadata (Right-Aligned)
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(9);
-    doc.setTextColor('#102C26');
-    doc.text('PRELIMINARY FEASIBILITY SIMULATION', 190, 24, { align: 'right' });
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8);
-    doc.setTextColor('#64748B');
-    doc.text(`Generated: ${new Date().toLocaleDateString('en-ZA')}`, 190, 29, { align: 'right' });
-    doc.text(`Ref Number: CES-ROI-${Math.floor(100000 + Math.random() * 900000)}`, 190, 34, { align: 'right' });
+    doc.setTextColor('#BBC9C1');
+    doc.text('Carter Energy Solutions (Pty) Ltd  |  CIPC: 2025/852718/07  |  B-BBEE Level 1 EME', marginX, 20.5);
+    doc.text('Tel: +27 60 292 4523  |  Email: info@cenergys.space  |  https://cenergys.space', marginX, 25.5);
 
-    drawDivider(40, '#D6BE82');
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8.5);
+    doc.setTextColor('#D6BE82');
+    doc.text('PRELIMINARY SOLAR FEASIBILITY & SCOPE 3 SIMULATION', marginX, 33);
+
+    // Right Document Metadata (cleanly separated at right margin)
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8.5);
+    doc.setTextColor('#D6BE82');
+    doc.text('FEASIBILITY BRIEF', rightX, 14, { align: 'right' });
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8);
+    doc.setTextColor('#F5F3EB');
+    doc.text(`Generated: ${new Date().toLocaleDateString('en-ZA')}`, rightX, 20.5, { align: 'right' });
+    doc.text(`Ref: ${refNumber}`, rightX, 25.5, { align: 'right' });
 
     // 1. EXECUTIVE INFRASTRUCTURE PROFILE
+    let cursorY = 50;
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(11);
+    doc.setFontSize(10.5);
     doc.setTextColor('#102C26');
-    doc.text('1. PRELIMINARY ENGINEERING & SIZING PROFILE', 20, 48);
+    doc.text('1. PRELIMINARY ENGINEERING & SIZING PROFILE', marginX, cursorY);
 
+    cursorY += 5.5;
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(8.5);
+    doc.setFontSize(8.4);
     doc.setTextColor('#334155');
     const introText =
-      'This preliminary simulation provides indicative solar sizing, tariff offset estimates, and SARS Section 12B tax allowance context based on your monthly utility expenditure. Final energy yield depends on site-specific solar irradiance, roof or perimeter orientation, shading analysis, and formal SANS 10142-1 engineering design.';
-    const splitIntro = doc.splitTextToSize(introText, 170);
-    doc.text(splitIntro, 20, 53);
+      'This preliminary desk simulation provides indicative solar sizing, Eskom/municipal tariff offset estimates, Scope 3 carbon displacement, and SARS Section 12B tax shield context based on your monthly electricity spend. Final system output is confirmed following an on-site structural, shading, and SANS 10142-1 engineering audit.';
+    const splitIntro = doc.splitTextToSize(introText, contentWidth);
+    doc.text(splitIntro, marginX, cursorY);
+    cursorY += splitIntro.length * 4.2 + 3;
 
-    // Target Grid Metrics Table Box
-    doc.setFillColor('#F8FAFC');
-    doc.setDrawColor('#E2E8F0');
-    doc.setLineWidth(0.5);
-    doc.rect(20, 66, 170, 34, 'FD');
+    // Target Grid Metrics Card (2 balanced columns with vertical divider)
+    const specBoxHeight = 33;
+    doc.setFillColor('#F5F3EB');
+    doc.setDrawColor('#D6BE82');
+    doc.setLineWidth(0.35);
+    doc.rect(marginX, cursorY, contentWidth, specBoxHeight, 'FD');
+
+    const midX = marginX + contentWidth * 0.46;
+    doc.setDrawColor('#D6BE82');
+    doc.setLineWidth(0.25);
+    doc.line(midX, cursorY + 4, midX, cursorY + specBoxHeight - 4);
 
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(8.5);
-    doc.setTextColor('#475569');
-    doc.text('MUNICIPAL SPEND PROFILE', 25, 72);
-    doc.text('INDICATIVE SYSTEM SPECIFICATION', 110, 72);
+    doc.setFontSize(8);
+    doc.setTextColor('#102C26');
+    doc.text('MUNICIPAL SPEND PROFILE', marginX + 5, cursorY + 7);
+    doc.text('INDICATIVE SYSTEM SPECIFICATION', midX + 5, cursorY + 7);
 
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(8.5);
-    doc.text(`Monthly Utility Spend: R ${monthlyBill.toLocaleString()}`, 25, 79);
-    doc.text(`Calculated Annual Spend: R ${(monthlyBill * 12).toLocaleString()}`, 25, 85);
-    doc.text(`Estimated Demand: ~${estimatedMonthlyKwhDemand.toLocaleString()} kWh/mo`, 25, 91);
+    doc.setFontSize(8.3);
+    doc.setTextColor('#222B2A');
+    doc.text(`Monthly Utility Spend: R ${monthlyBill.toLocaleString()}`, marginX + 5, cursorY + 14);
+    doc.text(`Calculated Annual Spend: R ${(monthlyBill * 12).toLocaleString()}`, marginX + 5, cursorY + 20.5);
+    doc.text(`Estimated Demand: ~${estimatedMonthlyKwhDemand.toLocaleString()} kWh/mo`, marginX + 5, cursorY + 27);
 
     let suggestedSystem = 'CES MINI / CORE System';
     if (monthlyBill > 7000) {
@@ -113,130 +135,181 @@ export const Calculator: React.FC = () => {
       suggestedSystem = 'CES ULTRA (Single Phase)';
     }
 
-    doc.text(`Recommended Tier: ${suggestedSystem}`, 110, 79);
-    doc.text(`Indicative Array Size: ~${recommendedKwp} kWp (${estimatedPanels}x 550W Panels)`, 110, 85);
+    doc.text(`Recommended Tier: ${suggestedSystem}`, midX + 5, cursorY + 14);
+    doc.text(`Indicative Array Size: ~${recommendedKwp} kWp (${estimatedPanels}x 550W Panels)`, midX + 5, cursorY + 20.5);
     doc.text(
-      `Array Geometry: ${orientation === 'east-west' ? '90° Vertical East-West Bifacial' : '25° North-Facing Monocrystalline'}`,
-      110,
-      91
+      `Geometry: ${orientation === 'east-west' ? '90° Vertical East–West Bifacial' : '25° North-Facing Monocrystalline'}`,
+      midX + 5,
+      cursorY + 27
     );
 
     // 2. FINANCIAL RETURN & ROI CUMULATIVE OFFSETS
+    cursorY += specBoxHeight + 11;
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(11);
+    doc.setFontSize(10.5);
     doc.setTextColor('#102C26');
-    doc.text('2. INDICATIVE CUMULATIVE OFFSET PROJECTIONS', 20, 112);
+    doc.text('2. INDICATIVE CUMULATIVE OFFSET PROJECTIONS', marginX, cursorY);
 
+    cursorY += 4.5;
     doc.setFillColor('#102C26');
-    doc.rect(20, 117, 170, 7, 'F');
+    doc.rect(marginX, cursorY, contentWidth, 7.5, 'F');
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(8);
     doc.setTextColor('#FFFFFF');
-    doc.text('Simulation Horizon', 24, 121.5);
-    doc.text('Yield Assumption', 64, 121.5);
-    doc.text('Tariff Escalation Basis', 108, 121.5);
-    doc.text('Estimated Offset Value', 148, 121.5);
+    doc.text('Simulation Horizon', marginX + 4, cursorY + 5);
+    doc.text('Yield Assumption', marginX + 52, cursorY + 5);
+    doc.text('Tariff Escalation Basis', marginX + 98, cursorY + 5);
+    doc.text('Estimated Offset Value', rightX - 4, cursorY + 5, { align: 'right' });
 
-    // Row 1: Year 1
-    doc.setFillColor('#FFFFFF');
-    doc.rect(20, 124, 170, 7, 'F');
-    doc.setFont('helvetica', 'normal');
-    doc.setTextColor('#475569');
-    doc.text('Year 1 Annual Offset', 24, 128.5);
-    doc.text(`Self-Consumption (${Math.round(yieldFactor * 100)}%)`, 64, 128.5);
-    doc.text('Baseline Municipal Tariff', 108, 128.5);
-    doc.setFont('helvetica', 'bold');
-    doc.setTextColor('#102C26');
-    doc.text(`R ${Number(yearlySavings).toLocaleString()}`, 148, 128.5);
-
-    // Row 2: Year 5
-    doc.setFillColor('#F8FAFC');
-    doc.rect(20, 131, 170, 7, 'F');
-    doc.setFont('helvetica', 'normal');
-    doc.setTextColor('#475569');
-    doc.text('Year 5 Cumulative Offset', 24, 135.5);
-    doc.text('Dual-Peak Tariff Alignment', 64, 135.5);
-    doc.text('12% p.a. Eskom/Municipal', 108, 135.5);
-    doc.setFont('helvetica', 'bold');
-    doc.setTextColor('#102C26');
     const fiveYearSavings = (monthlyBill * 12 * yieldFactor * 5 * 1.06).toFixed(0);
-    doc.text(`R ${Number(fiveYearSavings).toLocaleString()}`, 148, 135.5);
+    const offsetRows = [
+      {
+        horizon: 'Year 1 Annual Offset',
+        assumption: `Self-Consumption (${Math.round(yieldFactor * 100)}%)`,
+        escalation: 'Baseline Municipal Tariff',
+        value: `R ${Number(yearlySavings).toLocaleString()}`,
+        highlight: false
+      },
+      {
+        horizon: 'Year 5 Cumulative Offset',
+        assumption: orientation === 'east-west' ? 'Eskom AM/PM Peak Alignment' : 'Midday Offset Profile',
+        escalation: '12% p.a. Eskom / Municipal',
+        value: `R ${Number(fiveYearSavings).toLocaleString()}`,
+        highlight: false
+      },
+      {
+        horizon: 'Year 10 Cumulative Offset',
+        assumption: 'Bifacial / Mono Longevity',
+        escalation: 'Compounded Escalation',
+        value: `R ${Number(tenYearSavings).toLocaleString()}`,
+        highlight: true
+      }
+    ];
 
-    // Row 3: Year 10
-    doc.setFillColor('#FFFFFF');
-    doc.rect(20, 138, 170, 7, 'F');
-    doc.setFont('helvetica', 'normal');
-    doc.setTextColor('#475569');
-    doc.text('Year 10 Cumulative Offset', 24, 142.5);
-    doc.text('Bifacial / Mono Longevity', 64, 142.5);
-    doc.text('Compounded Escalation', 108, 142.5);
+    cursorY += 7.5;
+    offsetRows.forEach((row, idx) => {
+      doc.setFillColor(idx % 2 === 0 ? '#FFFFFF' : '#F8FAFC');
+      doc.rect(marginX, cursorY, contentWidth, 7.5, 'F');
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8.2);
+      doc.setTextColor('#334155');
+      doc.text(row.horizon, marginX + 4, cursorY + 5);
+      doc.text(row.assumption, marginX + 52, cursorY + 5);
+      doc.text(row.escalation, marginX + 98, cursorY + 5);
+      doc.setFont('helvetica', 'bold');
+      doc.setTextColor(row.highlight ? '#9A7D3B' : '#102C26');
+      doc.text(row.value, rightX - 4, cursorY + 5, { align: 'right' });
+      cursorY += 7.5;
+    });
+
+    drawDivider(cursorY + 2, '#E2E8F0');
+
+    // 3. SCOPE 3 CARBON AVOIDED & SARS SECTION 12B TAX SHIELD
+    cursorY += 11;
     doc.setFont('helvetica', 'bold');
-    doc.setTextColor('#B0965A');
-    doc.text(`R ${Number(tenYearSavings).toLocaleString()}`, 148, 142.5);
-
-    drawDivider(149, '#E2E8F0');
-
-    // 3. SCOPE 3 CARBON & SARS SECTION 12B TAX SHIELD
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(11);
+    doc.setFontSize(10.5);
     doc.setTextColor('#102C26');
-    doc.text('3. SCOPE 3 CARBON AVOIDED & SARS SECTION 12B TAX SHIELD', 20, 159);
+    doc.text('3. SCOPE 3 CARBON AVOIDED & SARS SECTION 12B TAX SHIELD', marginX, cursorY);
 
+    cursorY += 5;
+    const tileGap = 6;
+    const tileWidth = (contentWidth - tileGap) / 2; // 84mm each
+    const tileHeight = 20;
+
+    // Tile A: Scope 3 Carbon Avoided
+    doc.setFillColor('#F0FDF4');
+    doc.setDrawColor('#BBF7D0');
+    doc.setLineWidth(0.35);
+    doc.rect(marginX, cursorY, tileWidth, tileHeight, 'FD');
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(7.5);
+    doc.setTextColor('#166534');
+    doc.text('ANNUAL SCOPE 3 CARBON AVOIDED', marginX + 4.5, cursorY + 5.5);
+
+    doc.setFontSize(12);
+    doc.setTextColor('#102C26');
+    doc.text(`~${annualScope3Tonnes.toLocaleString()} tCO2e / yr`, marginX + 4.5, cursorY + 12.2);
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7.3);
+    doc.setTextColor('#475569');
+    doc.text('0.98 tCO2e/MWh Eskom factor  |  GHG & EU CBAM ready', marginX + 4.5, cursorY + 17);
+
+    // Tile B: SARS Section 12B Tax Shield
+    const tileBX = marginX + tileWidth + tileGap;
     doc.setFillColor('#FFFBEB');
     doc.setDrawColor('#FDE68A');
-    doc.setLineWidth(0.4);
-    doc.rect(20, 164, 170, 42, 'FD');
+    doc.setLineWidth(0.35);
+    doc.rect(tileBX, cursorY, tileWidth, tileHeight, 'FD');
 
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(8.5);
+    doc.setFontSize(7.5);
     doc.setTextColor('#B45309');
-    doc.text(
-      `SCOPE 3 AVOIDED: ~${annualScope3Tonnes} tCO2e/yr (0.98 tCO2e/MWh Eskom Factor)   |   12B TAX SHIELD (27%): ~R ${section12bTaxShield.toLocaleString()}`,
-      25,
-      170
-    );
+    doc.text('SARS SECTION 12B TAX SHIELD (27%)', tileBX + 4.5, cursorY + 5.5);
 
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(8);
-    doc.setTextColor('#78350F');
-    const sarsText1 =
-      `Section 12B (Income Tax Act): Qualifying commercial PV systems under 1 MW qualify for a 100% Year-1 accelerated depreciation deduction (indicative 27% corporate tax shield of ~R ${section12bTaxShield.toLocaleString()} on ~R ${indicativeCapex.toLocaleString()} indicative CAPEX, subject to tax advisor sign-off).`;
-    const splitSars1 = doc.splitTextToSize(sarsText1, 160);
-    doc.text(splitSars1, 25, 176);
-
-    const sarsText2 =
-      'GHG Protocol / EU CBAM & Blended ESD Finance: Auditable Scope 3 kWh displacement supports export decarbonisation disclosures. Pairing a 40%–50% Corporate ESD grant with 60-month Rent-to-Own unlocks 2x–2.5x more supplier sites.';
-    const splitSars2 = doc.splitTextToSize(sarsText2, 160);
-    doc.text(splitSars2, 25, 192);
-
-    // 4. ENGINEERING DISCLAIMER
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(10);
+    doc.setFontSize(12);
     doc.setTextColor('#102C26');
-    doc.text('4. ENGINEERING & GOVERNANCE NOTICE', 20, 215);
+    doc.text(`~R ${section12bTaxShield.toLocaleString()}`, tileBX + 4.5, cursorY + 12.2);
 
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(8);
+    doc.setFontSize(7.3);
+    doc.setTextColor('#78350F');
+    doc.text(`100% Year-1 deduction (<1 MW) on ~R ${indicativeCapex.toLocaleString()} CAPEX`, tileBX + 4.5, cursorY + 17);
+
+    // Notes box underneath tiles (dynamically sized so text never clips)
+    cursorY += tileHeight + 4;
+    const sarsText1 =
+      `Section 12B & 12L: Qualifying commercial PV installations under 1 MW are eligible for a 100% Year-1 accelerated depreciation deduction (27% corporate income tax shield, subject to independent tax advisor sign-off), alongside extended Section 12L energy-efficiency allowances through 31 Dec 2030.`;
+    const sarsText2 =
+      'Blended Corporate ESD Finance: Pairing a 40%–50% B-BBEE Supplier Development grant (100% DTIC Benefit Factor Matrix recognition) with CENERGYS 60-month Rent-to-Own unlocks 2x–2.5x more beneficiary supplier sites.';
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7.9);
+    const splitSars1 = doc.splitTextToSize(sarsText1, contentWidth - 10);
+    const splitSars2 = doc.splitTextToSize(sarsText2, contentWidth - 10);
+    const notesBoxHeight = (splitSars1.length + splitSars2.length) * 3.9 + 11;
+
+    doc.setFillColor('#F8FAFC');
+    doc.setDrawColor('#E2E8F0');
+    doc.setLineWidth(0.35);
+    doc.rect(marginX, cursorY, contentWidth, notesBoxHeight, 'FD');
+
+    doc.setTextColor('#334155');
+    doc.text(splitSars1, marginX + 5, cursorY + 5.5);
+    doc.text(splitSars2, marginX + 5, cursorY + 5.5 + splitSars1.length * 3.9 + 2.5);
+
+    // 4. ENGINEERING & GOVERNANCE NOTICE
+    cursorY += notesBoxHeight + 10;
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9.5);
+    doc.setTextColor('#102C26');
+    doc.text('4. ENGINEERING & GOVERNANCE NOTICE', marginX, cursorY);
+
+    cursorY += 5;
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7.9);
     doc.setTextColor('#475569');
     const disclaimerText =
-      'Notice: This document represents a preliminary desk simulation and does not constitute a guaranteed financial return or binding engineering quotation. Actual photovoltaic output varies according to local solar irradiation, ambient temperature, shading, structural azimuth, and utility tariff structures. A formal site audit is required prior to EPC contracting.';
-    doc.text(doc.splitTextToSize(disclaimerText, 170), 20, 221);
+      'Notice: This document represents a preliminary desk simulation and does not constitute a guaranteed financial return or binding engineering quotation. Actual photovoltaic output varies according to local solar irradiation, ambient temperature, shading, structural azimuth, and Eskom/municipal tariff structures. All installations are executed under DoEL-Registered Electrical Contractor (IE/MIE) general control & supervision (SANS 10142-1 / 10142-1-2 CoC, NRS 097-2-1, SANS 10160-3).';
+    doc.text(doc.splitTextToSize(disclaimerText, contentWidth), marginX, cursorY);
 
-    // Footer Block
+    // Footer Block (Deep Forest with Muted Gold top hairline)
+    doc.setFillColor('#D6BE82');
+    doc.rect(0, 276.5, pageWidth, 1, 'F');
     doc.setFillColor('#102C26');
-    doc.rect(0, 278, 210, 19, 'F');
+    doc.rect(0, 277.5, pageWidth, 19.5, 'F');
 
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(8.5);
     doc.setTextColor('#D6BE82');
-    doc.text('CARTER ENERGY SOLUTIONS (PTY) LTD — CENERGYS', 20, 285);
+    doc.text('CARTER ENERGY SOLUTIONS (PTY) LTD — CENERGYS', marginX, 285);
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(7.5);
+    doc.setFontSize(7.4);
     doc.setTextColor('#F5F3EB');
     doc.text(
-      'CIPC: 2025/852718/07 | SARS Tax: 9218382282 | CETA Heights: PSBE/ROY/20/100 | SANS 10142-1 COC',
-      20,
-      290
+      'CIPC: 2025/852718/07  |  SARS: 9218382282  |  CETA: ACC/20/07/00029 · PSBE/ROY/20/100  |  DoEL IE/MIE · SANS 10142-1 & NRS 097-2-1',
+      marginX,
+      290.5
     );
 
     doc.save(`Cenergys_Feasibility_Simulation_R${monthlyBill}.pdf`);
