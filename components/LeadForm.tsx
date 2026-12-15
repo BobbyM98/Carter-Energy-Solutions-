@@ -1,13 +1,18 @@
 import React, { useEffect, useState } from 'react';
-import { Send, Check, ChevronDown, ShieldCheck, AlertCircle, Download, Building2 } from 'lucide-react';
+import { Send, Check, ChevronDown, ShieldCheck, AlertCircle, Download, Building2, Eye } from 'lucide-react';
 import { m as motion } from 'framer-motion';
 import type { EsdTrackOption } from './CorporateEsdSection';
+import {
+  OFFICIAL_ESD_PROPOSAL_FILENAME,
+  OFFICIAL_ESD_PROPOSAL_URL,
+} from './EsdProposalModal';
 
 const MotionDiv = motion.div as any;
 
 interface LeadFormProps {
   selectedEsdTrack?: EsdTrackOption | null;
   esdTriggerCount?: number;
+  onOpenProposalModal?: () => void;
 }
 
 const ESD_TRACKS: { id: EsdTrackOption; label: string; sub: string }[] = [
@@ -19,6 +24,7 @@ const ESD_TRACKS: { id: EsdTrackOption; label: string; sub: string }[] = [
 export const LeadForm: React.FC<LeadFormProps> = ({
   selectedEsdTrack = null,
   esdTriggerCount = 0,
+  onOpenProposalModal,
 }) => {
   const [inquiryMode, setInquiryMode] = useState<'standard' | 'corporate-esd'>('standard');
   const [esdTrack, setEsdTrack] = useState<EsdTrackOption>('Track A (SD)');
@@ -171,16 +177,26 @@ export const LeadForm: React.FC<LeadFormProps> = ({
           </a>
         </div>
 
-        <a
-          href="/Carter_Energy_Solutions_ESD_Funding_Proposal.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          download
-          className="mt-4 inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-brand-forest dark:text-brand-gold hover:underline"
-        >
-          <Download className="w-3.5 h-3.5" />
-          Download Boardroom ESD Proposal (PDF)
-        </a>
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-4">
+          {onOpenProposalModal && (
+            <button
+              type="button"
+              onClick={onOpenProposalModal}
+              className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-brand-forest dark:text-brand-gold hover:underline cursor-pointer"
+            >
+              <Eye className="w-3.5 h-3.5" />
+              Preview 7-Page Proposal
+            </button>
+          )}
+          <a
+            href={OFFICIAL_ESD_PROPOSAL_URL}
+            download={OFFICIAL_ESD_PROPOSAL_FILENAME}
+            className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-brand-forest dark:text-brand-gold hover:underline"
+          >
+            <Download className="w-3.5 h-3.5" />
+            Download Boardroom ESD Proposal (PDF)
+          </a>
+        </div>
 
         <button
           type="button"
@@ -587,16 +603,27 @@ export const LeadForm: React.FC<LeadFormProps> = ({
               )}
             </button>
 
-            <a
-              href="/Carter_Energy_Solutions_ESD_Funding_Proposal.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              download
-              className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-sm border border-brand-forest/20 dark:border-brand-gold/35 text-brand-forest dark:text-brand-gold hover:border-brand-gold hover:bg-brand-gold/10 font-mono text-xs font-semibold uppercase tracking-wider transition-colors"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span>Download Boardroom ESD Proposal (PDF)</span>
-            </a>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {onOpenProposalModal && (
+                <button
+                  type="button"
+                  onClick={onOpenProposalModal}
+                  className="inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-sm border border-brand-forest/20 dark:border-brand-gold/35 text-brand-forest dark:text-brand-ivory hover:border-brand-gold hover:text-brand-gold-dark dark:hover:text-brand-gold font-mono text-[11px] font-semibold uppercase tracking-wider transition-colors cursor-pointer"
+                >
+                  <Eye className="w-3.5 h-3.5 text-brand-gold-dark dark:text-brand-gold" />
+                  <span>Preview 7-Page Proposal</span>
+                </button>
+              )}
+
+              <a
+                href={OFFICIAL_ESD_PROPOSAL_URL}
+                download={OFFICIAL_ESD_PROPOSAL_FILENAME}
+                className={`${onOpenProposalModal ? '' : 'sm:col-span-2 '}inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-sm border border-brand-forest/20 dark:border-brand-gold/35 text-brand-forest dark:text-brand-gold hover:border-brand-gold hover:bg-brand-gold/10 font-mono text-[11px] font-semibold uppercase tracking-wider transition-colors`}
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Download ESD Proposal (PDF)</span>
+              </a>
+            </div>
           </div>
         </form>
       </div>

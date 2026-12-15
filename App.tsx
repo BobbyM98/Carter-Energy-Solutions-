@@ -37,6 +37,9 @@ const AgriKitModal = lazy(() =>
 const ReferFriendModal = lazy(() =>
   import('./components/ReferFriendModal').then((m) => ({ default: m.ReferFriendModal }))
 );
+const EsdProposalModal = lazy(() =>
+  import('./components/EsdProposalModal').then((m) => ({ default: m.EsdProposalModal }))
+);
 
 const App: React.FC = () => {
   const [isDark, setIsDark] = useState(true);
@@ -45,12 +48,22 @@ const App: React.FC = () => {
   const [isSignUpOpen, setIsSignUpOpen] = useState(false);
   const [isAgriKitOpen, setIsAgriKitOpen] = useState(false);
   const [isReferFriendOpen, setIsReferFriendOpen] = useState(false);
+  const [isEsdProposalOpen, setIsEsdProposalOpen] = useState(false);
   const [selectedEsdTrack, setSelectedEsdTrack] = useState<EsdTrackOption | null>(null);
   const [esdTriggerCount, setEsdTriggerCount] = useState(0);
 
   const handleSelectEsdTrack = (track: EsdTrackOption) => {
     setSelectedEsdTrack(track);
     setEsdTriggerCount((prev) => prev + 1);
+  };
+
+  const handleBriefingFromModal = () => {
+    handleSelectEsdTrack('Track A (SD)');
+    const el = document.getElementById('get-quote');
+    if (el) {
+      const offset = el.getBoundingClientRect().top + window.pageYOffset - 84;
+      window.scrollTo({ top: offset, behavior: 'smooth' });
+    }
   };
 
   useEffect(() => {
@@ -120,7 +133,10 @@ const App: React.FC = () => {
           <ComparisonTable />
 
           {/* Corporate ESD & Scope 3 Supply-Chain Partnerships (#corporate-partnerships) */}
-          <CorporateEsdSection onSelectEsdTrack={handleSelectEsdTrack} />
+          <CorporateEsdSection
+            onSelectEsdTrack={handleSelectEsdTrack}
+            onOpenProposalModal={() => setIsEsdProposalOpen(true)}
+          />
 
           {/* Core Pricing & Subscription Packages */}
           <RentToOwn />
@@ -150,6 +166,7 @@ const App: React.FC = () => {
                 <LeadForm
                   selectedEsdTrack={selectedEsdTrack}
                   esdTriggerCount={esdTriggerCount}
+                  onOpenProposalModal={() => setIsEsdProposalOpen(true)}
                 />
               </div>
             </div>
@@ -203,6 +220,13 @@ const App: React.FC = () => {
             <ReferFriendModal
               isOpen={isReferFriendOpen}
               onClose={() => setIsReferFriendOpen(false)}
+            />
+          )}
+          {isEsdProposalOpen && (
+            <EsdProposalModal
+              isOpen={isEsdProposalOpen}
+              onClose={() => setIsEsdProposalOpen(false)}
+              onRequestBriefing={handleBriefingFromModal}
             />
           )}
         </Suspense>
