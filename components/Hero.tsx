@@ -1,7 +1,6 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useCallback } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight, FileText, Calendar, Sun, Moon } from 'lucide-react';
-import { m as motion, AnimatePresence, useInView } from 'framer-motion';
-import { optimizeImage } from '../src/utils/image';
+import { m as motion, AnimatePresence } from 'framer-motion';
 
 const MotionDiv = motion.div as any;
 const MotionH1 = motion.h1 as any;
@@ -81,6 +80,43 @@ const SLIDES: SlideData[] = [
   },
 ];
 
+const HERO_SLIDE_STORAGE_KEY = 'cenergys_hero_slide_index';
+
+const persistSlideIndex = (index: number) => {
+  try {
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem(HERO_SLIDE_STORAGE_KEY, String(index));
+    }
+  } catch {
+    // Ignore storage restrictions in private browsing or sandboxed contexts
+  }
+};
+
+// Evaluated once per browser page load (StrictMode-safe):
+// First visit starts on Slide 0; each browser refresh advances sequentially (0 -> 1 -> 2 -> 3 -> 0).
+const resolveInitialHeroSlide = (): number => {
+  try {
+    if (typeof window === 'undefined') return 0;
+    const raw = window.localStorage.getItem(HERO_SLIDE_STORAGE_KEY);
+    if (raw === null) {
+      window.localStorage.setItem(HERO_SLIDE_STORAGE_KEY, '0');
+      return 0;
+    }
+    const parsed = Number.parseInt(raw, 10);
+    if (Number.isNaN(parsed) || parsed < 0 || parsed >= SLIDES.length) {
+      window.localStorage.setItem(HERO_SLIDE_STORAGE_KEY, '0');
+      return 0;
+    }
+    const nextIndex = (parsed + 1) % SLIDES.length;
+    window.localStorage.setItem(HERO_SLIDE_STORAGE_KEY, String(nextIndex));
+    return nextIndex;
+  } catch {
+    return 0;
+  }
+};
+
+const INITIAL_HERO_SLIDE = resolveInitialHeroSlide();
+
 interface HeroProps {
   onOpenTechSpecs: () => void;
   onBookAppointment?: () => void;
@@ -94,19 +130,8 @@ export const Hero: React.FC<HeroProps> = ({
   isDark,
   toggleTheme,
 }) => {
-  const [currentSlide, setCurrentSlide] = useState(0);
+  const [currentSlide, setCurrentSlide] = useState<number>(INITIAL_HERO_SLIDE);
   const [failedImages, setFailedImages] = useState<Record<number, boolean>>({});
-
-  const containerRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(containerRef, { margin: '0px 0px -200px 0px' });
-
-  useEffect(() => {
-    if (!isInView) return;
-    const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % SLIDES.length);
-    }, 7500);
-    return () => clearInterval(timer);
-  }, [isInView]);
 
   const scrollToElement = (id: string) => {
     const element = document.getElementById(id);
@@ -122,7 +147,7 @@ export const Hero: React.FC<HeroProps> = ({
   };
 
   const handlePrimaryCta = () => {
-    if (currentSlide === 0) {
+    if (currentSlide === 0 || currentSlide === 3) {
       scrollToElement('get-quote');
     } else if (currentSlide === 1) {
       scrollToElement('service-pillars');
@@ -132,7 +157,7 @@ export const Hero: React.FC<HeroProps> = ({
   };
 
   const handleSecondaryCta = () => {
-    if (currentSlide === 0) {
+    if (currentSlide === 0 || currentSlide === 3) {
       scrollToElement('service-pillars');
     } else if (currentSlide === 1) {
       scrollToElement('calculator');
@@ -141,18 +166,31 @@ export const Hero: React.FC<HeroProps> = ({
     }
   };
 
+  const selectSlide = useCallback((index: number) => {
+    const normalized = ((index % SLIDES.length) + SLIDES.length) % SLIDES.length;
+    setCurrentSlide(normalized);
+    persistSlideIndex(normalized);
+  }, []);
+
   const nextSlide = useCallback(() => {
-    setCurrentSlide((prev) => (prev + 1) % SLIDES.length);
+    setCurrentSlide((prev) => {
+      const next = (prev + 1) % SLIDES.length;
+      persistSlideIndex(next);
+      return next;
+    });
   }, []);
 
   const prevSlide = useCallback(() => {
-    setCurrentSlide((prev) => (prev - 1 + SLIDES.length) % SLIDES.length);
+    setCurrentSlide((prev) => {
+      const next = (prev - 1 + SLIDES.length) % SLIDES.length;
+      persistSlideIndex(next);
+      return next;
+    });
   }, []);
 
   return (
     <section
       id="top"
-      ref={containerRef}
       className="relative min-h-[92vh] flex flex-col justify-between pt-28 pb-12 overflow-hidden bg-brand-black text-brand-ivory"
     >
       {/* Cinematic Architectural Background */}
@@ -170,10 +208,10 @@ export const Hero: React.FC<HeroProps> = ({
               src={SLIDES[currentSlide].image}
               alt={SLIDES[currentSlide].imageAlt}
               className="w-full h-full object-cover object-center opacity-50"
-              loading={currentSlide === 0 ? 'eager' : 'lazy'}
+              loading={currentSlide === INITIAL_HERO_SLIDE ? 'eager' : 'lazy'}
               decoding="async"
               // @ts-ignore
-              fetchpriority={currentSlide === 0 ? 'high' : 'auto'}
+              fetchpriority={currentSlide === INITIAL_HERO_SLIDE ? 'high' : 'auto'}
               onError={() =>
                 setFailedImages((prev) => ({
                   ...prev,
@@ -311,6 +349,7 @@ export const Hero: React.FC<HeroProps> = ({
 
             <div className="flex items-center gap-2">
               <button
+                type="button"
                 onClick={prevSlide}
                 className="p-2.5 rounded-sm border border-brand-sage/20 hover:border-brand-gold text-brand-ivory/70 hover:text-brand-gold transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer"
                 aria-label="Previous slide"
@@ -321,8 +360,10 @@ export const Hero: React.FC<HeroProps> = ({
                 {SLIDES.map((_, idx) => (
                   <button
                     key={idx}
-                    onClick={() => setCurrentSlide(idx)}
+                    type="button"
+                    onClick={() => selectSlide(idx)}
                     aria-label={`Select slide ${idx + 1}`}
+                    aria-pressed={idx === currentSlide}
                     className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
                       idx === currentSlide
                         ? 'w-7 bg-brand-gold'
@@ -332,6 +373,7 @@ export const Hero: React.FC<HeroProps> = ({
                 ))}
               </div>
               <button
+                type="button"
                 onClick={nextSlide}
                 className="p-2.5 rounded-sm border border-brand-sage/20 hover:border-brand-gold text-brand-ivory/70 hover:text-brand-gold transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer"
                 aria-label="Next slide"
